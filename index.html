@@ -76,6 +76,7 @@ footer{color:var(--mute);font-size:13px;padding:18px 16px 32px;text-align:center
 .booth.on{display:grid}
 .card{width:min(480px,100%);border-radius:28px;padding:18px;background:var(--chrome);box-shadow:0 30px 80px rgba(0,0,0,.8)}
 .inner{border-radius:20px;background:#0b0c12;padding:22px;box-shadow:inset 0 0 40px #000}
+.inner h2.big{font-size:38px}
 .inner h2{margin:0 0 6px;font:30px/1.1 Anton,sans-serif}
 .inner p{margin:0 0 16px;color:var(--mute);font-size:15px}
 label{display:block;font-size:13px;color:var(--mute);margin:12px 0 6px}
@@ -90,6 +91,11 @@ textarea:focus,input:focus{outline:2px solid var(--red);outline-offset:1px}
 .btn:focus-visible{outline:2px solid #fff;outline-offset:2px}
 .msg{min-height:22px;margin-top:12px;font-size:14px}
 .done{text-align:center;padding:20px 0}
+.intro ul{margin:0 0 6px;padding-left:20px;color:var(--ink);font-size:15px;line-height:1.7}
+
+.intro{text-align:center;padding:18px 0 6px}.intro .big{font:40px/1.05 Anton,sans-serif;margin:0 0 6px}.intro p{font-size:17px;margin:0 0 22px}.wide{width:100%}
+.intro .muse{font:22px/1.2 Anton,sans-serif;color:var(--red);margin:14px 0 0;letter-spacing:.02em}
+.hide{display:none}
 .done h2{margin-bottom:10px}
 </style>
 <div class="booth" id="booth" role="dialog" aria-modal="true" aria-labelledby="bt">
@@ -115,8 +121,8 @@ textarea:focus,input:focus{outline:2px solid var(--red);outline-offset:1px}
     <form id="f2" name="prelaunch">
       <input type="hidden" name="form-name" value="prelaunch">
       <p hidden><input name="hp" tabindex="-1" autocomplete="off"></p>
-      <h2 id="bt2" data-t="bt2">Get in before everyone</h2>
-      <p data-t="bt2p">Join the Sessi Collection pre-launch list. You'll hear first when it drops and get an early-access discount.</p>
+      <h2 id="bt2" data-t="bt2" class="big">SESSI COLLECTION</h2>
+      <p data-t="bt2p">Luxury activewear. Get in before everyone.</p>
       <label for="e2" data-t="le">Email</label>
       <input id="e2" name="email" type="email" required autocomplete="email" placeholder="you@email.com">
       <label for="n2" data-t="ln">First name (optional)</label>
@@ -143,8 +149,10 @@ textarea:focus,input:focus{outline:2px solid var(--red);outline-offset:1px}
       bt: 'Confession booth', btp: 'No account, no name needed. Every confession is screened before anything goes on screen.',
       lc: 'Your confession', la: 'Name or nickname (optional)', ph_c: "I've never told anyone this, but…", ph_a: 'Anonymous',
       cancel: 'Cancel', send: 'Send it',
-      bt2: 'Get in before everyone', bt2p: "Join the Sessi Collection pre-launch list. You'll hear first when it drops and get an early-access discount.",
+      bt2: 'SESSI COLLECTION', bt2p: 'Luxury activewear. Get in before everyone.',
       le: 'Email', ln: 'First name (optional)', li: 'Instagram (optional)', countme: 'Count me in',
+      in_t: 'Meet the Sessi Collection', in_p: 'Luxury activewear',
+      in_b1: 'Leggings, sets and bodysuits that sculpt', in_b2: 'Two lift levels: subtle or dramatic', in_b3: 'Sizes XS/S, M and L', in_go: 'Enter',
       foot: "sessi.live · Confessions are reviewed before they're shared.", other: 'Español',
       back: 'Back to channels', sending: 'Sending…', error: 'Something went wrong. Please try again in a moment.',
       writeFirst: 'Write something first.', badEmail: 'Add a valid email.',
@@ -159,8 +167,10 @@ textarea:focus,input:focus{outline:2px solid var(--red);outline-offset:1px}
       bt: 'El confesionario', btp: 'Sin cuenta y sin nombre. Cada confesión se revisa antes de salir en pantalla.',
       lc: 'Tu confesión', la: 'Nombre o apodo (opcional)', ph_c: 'Nunca le he dicho esto a nadie, pero…', ph_a: 'Anónimo',
       cancel: 'Cancelar', send: 'Enviar',
-      bt2: 'Entra antes que todos', bt2p: 'Únete a la lista de prelanzamiento de Sessi Collection. Te enteras primero cuando salga y recibes un descuento de acceso anticipado.',
+      bt2: 'SESSI COLLECTION', bt2p: 'Ropa deportiva de lujo. Entra antes que todos.',
       le: 'Correo electrónico', ln: 'Nombre (opcional)', li: 'Instagram (opcional)', countme: 'Cuenta conmigo',
+      in_t: 'Conoce Sessi Collection', in_p: 'Ropa deportiva de lujo',
+      in_b1: 'Leggings, conjuntos y bodies que esculpen', in_b2: 'Dos niveles de levantamiento: sutil o dramático', in_b3: 'Tallas XS/S, M y L', in_go: 'Entrar',
       foot: 'sessi.live · Las confesiones se revisan antes de compartirse.', other: 'English',
       back: 'Volver a los canales', sending: 'Enviando…', error: 'Algo salió mal. Inténtalo de nuevo en un momento.',
       writeFirst: 'Escribe algo primero.', badEmail: 'Pon un correo válido.',

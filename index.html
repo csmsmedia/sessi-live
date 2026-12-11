@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Sessi Live</title>
-<meta name="claude:search" content="A chrome Y2K retro-TV hub page for an artist's live shows. Visitors tune in to channels on a glossy chrome television: send an anonymous confession, join a pre-launch list for early access, listen to music, or join the community. Feels like an early-2000s broadcast with scanlines and metallic buttons.">
+<meta name="claude:search" content="A bilingual (English and Spanish) chrome Y2K retro-TV hub page for an artist's live shows. Visitors tune in to channels on a glossy chrome television: send an anonymous confession, join a pre-launch list for early access, listen to music, or join the community. Feels like an early-2000s broadcast with scanlines and metallic buttons.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -50,19 +50,20 @@ body{margin:0;min-height:100vh;background:radial-gradient(120% 80% at 50% 0%,#32
 .feet{display:flex;justify-content:space-between;width:58%;margin:0 auto}
 .feet span{width:60px;height:14px;border-radius:0 0 14px 14px;background:var(--chrome)}
 footer{color:var(--mute);font-size:13px;padding:18px 16px 32px;text-align:center}
+.lang{background:none;border:0;color:var(--red);font:600 13px Poppins,sans-serif;text-decoration:underline;cursor:pointer;min-height:44px;padding:0 6px}
 </style>
 <main class="stage">
   <div class="tv">
     <div class="screen">
       <div class="bar"><span class="air"><i></i>ON AIR</span><span id="clock">CH 01</span></div>
       <div class="logo" role="img" aria-label="Sessi"></div>
-      <p class="tag">You're tuned in. Pick a channel.</p>
+      <p class="tag" data-t="tag">You're tuned in. Pick a channel.</p>
       <nav class="chs">
-        <button class="ch main" id="open"><b>CH 01</b><span>Make a confession<small>Anonymous. Sessi might read it live.</small></span><span class="go">›</span></button>
-        <button class="ch" id="open2"><b>CH 02</b><span>Sessi Collection Early Access<small>Join the pre-launch list for a launch discount</small></span><span class="go">›</span></button>
-        <a class="ch" data-link="muse" href="#" aria-disabled="true"><b>CH 03</b><span>Join The Muse Society<small>Free community on Skool</small></span><span class="go">›</span></a>
-        <a class="ch" data-link="listen" href="#" aria-disabled="true"><b>CH 04</b><span>Listen to Sessi<small>Spotify</small></span><span class="go">›</span></a>
-        <a class="ch" data-link="shows" href="#" aria-disabled="true"><b>CH 05</b><span>Live shows<small>Season starts March 2027</small></span><span class="go">›</span></a>
+        <button class="ch main" id="open"><b>CH 01</b><span data-t="ch1">Make a confession<small>Anonymous. Sessi might read it live.</small></span><span class="go">›</span></button>
+        <button class="ch" id="open2"><b>CH 02</b><span data-t="ch2">Sessi Collection Early Access<small>Join the pre-launch list for a launch discount</small></span><span class="go">›</span></button>
+        <a class="ch" data-link="muse" href="#" aria-disabled="true"><b>CH 03</b><span data-t="ch3">Join The Muse Society<small>Free community on Skool</small></span><span class="go">›</span></a>
+        <a class="ch" data-link="listen" href="#" aria-disabled="true"><b>CH 04</b><span data-t="ch4">Listen to Sessi<small>Spotify</small></span><span class="go">›</span></a>
+        <a class="ch" data-link="shows" href="#" aria-disabled="true"><b>CH 05</b><span data-t="ch5">Live shows<small>Season starts March 2027</small></span><span class="go">›</span></a>
       </nav>
     </div>
     <div class="knobs"><span class="knob"></span><span class="brand">SESSI · LIVE</span><span class="knob"></span></div>
@@ -96,14 +97,14 @@ textarea:focus,input:focus{outline:2px solid var(--red);outline-offset:1px}
     <form id="f" name="confessions">
       <input type="hidden" name="form-name" value="confessions">
       <p hidden><input name="hp" tabindex="-1" autocomplete="off"></p>
-      <h2 id="bt">Confession booth</h2>
-      <p>No account, no name needed. Every confession is screened before anything goes on screen.</p>
-      <label for="c">Your confession</label>
+      <h2 id="bt" data-t="bt">Confession booth</h2>
+      <p data-t="btp">No account, no name needed. Every confession is screened before anything goes on screen.</p>
+      <label for="c" data-t="lc">Your confession</label>
       <textarea id="c" name="confession" maxlength="600" required placeholder="I've never told anyone this, but…"></textarea>
       <div class="count"><span id="n">0</span>/600</div>
-      <label for="a">Name or nickname (optional)</label>
+      <label for="a" data-t="la">Name or nickname (optional)</label>
       <input id="a" name="nickname" maxlength="40" placeholder="Anonymous">
-      <div class="row"><button type="button" class="btn close" id="x">Cancel</button><button class="btn send" id="s">Send it</button></div>
+      <div class="row"><button type="button" class="btn close" id="x" data-t="cancel">Cancel</button><button class="btn send" id="s" data-t="send">Send it</button></div>
       <div class="msg" id="m" role="status"></div>
     </form>
   </div></div>
@@ -114,24 +115,78 @@ textarea:focus,input:focus{outline:2px solid var(--red);outline-offset:1px}
     <form id="f2" name="prelaunch">
       <input type="hidden" name="form-name" value="prelaunch">
       <p hidden><input name="hp" tabindex="-1" autocomplete="off"></p>
-      <h2 id="bt2">Get in before everyone</h2>
-      <p>Join the Sessi Collection pre-launch list. You'll hear first when it drops and get an early-access discount.</p>
-      <label for="e2">Email</label>
+      <h2 id="bt2" data-t="bt2">Get in before everyone</h2>
+      <p data-t="bt2p">Join the Sessi Collection pre-launch list. You'll hear first when it drops and get an early-access discount.</p>
+      <label for="e2" data-t="le">Email</label>
       <input id="e2" name="email" type="email" required autocomplete="email" placeholder="you@email.com">
-      <label for="n2">First name (optional)</label>
+      <label for="n2" data-t="ln">First name (optional)</label>
       <input id="n2" name="name" maxlength="40" autocomplete="given-name">
-      <label for="i2">Instagram (optional)</label>
+      <label for="i2" data-t="li">Instagram (optional)</label>
       <input id="i2" name="instagram" maxlength="40" placeholder="@handle">
-      <div class="row"><button type="button" class="btn close" id="x2">Cancel</button><button class="btn send" id="s2">Count me in</button></div>
+      <div class="row"><button type="button" class="btn close" id="x2" data-t="cancel">Cancel</button><button class="btn send" id="s2" data-t="countme">Count me in</button></div>
       <div class="msg" id="m2" role="status"></div>
     </form>
   </div></div>
 </div>
 
-<footer>sessi.live · Confessions are reviewed before they're shared.</footer>
+<footer><span data-t="foot">sessi.live · Confessions are reviewed before they're shared.</span> · <button type="button" id="lang" class="lang">Español</button></footer>
 
 <script>
 {
+  const STR = {
+    en: {tag: "You're tuned in. Pick a channel.",
+      ch1: 'Make a confession<small>Anonymous. Sessi might read it live.</small>',
+      ch2: 'Sessi Collection Early Access<small>Join the pre-launch list for a launch discount</small>',
+      ch3: 'Join The Muse Society<small>Free community on Skool</small>',
+      ch4: 'Listen to Sessi<small>Spotify</small>',
+      ch5: 'Live shows<small>Season starts March 2027</small>',
+      bt: 'Confession booth', btp: 'No account, no name needed. Every confession is screened before anything goes on screen.',
+      lc: 'Your confession', la: 'Name or nickname (optional)', ph_c: "I've never told anyone this, but…", ph_a: 'Anonymous',
+      cancel: 'Cancel', send: 'Send it',
+      bt2: 'Get in before everyone', bt2p: "Join the Sessi Collection pre-launch list. You'll hear first when it drops and get an early-access discount.",
+      le: 'Email', ln: 'First name (optional)', li: 'Instagram (optional)', countme: 'Count me in',
+      foot: "sessi.live · Confessions are reviewed before they're shared.", other: 'Español',
+      back: 'Back to channels', sending: 'Sending…', error: 'Something went wrong. Please try again in a moment.',
+      writeFirst: 'Write something first.', badEmail: 'Add a valid email.',
+      doneC: 'Received.', doneCText: 'Your secret is safe with Sessi. Stay tuned.',
+      doneE: "You're on the list.", doneEText: "You'll be first to know when the Sessi Collection drops, with your early-access discount."},
+    es: {tag: 'Ya estás conectado. Escoge tu canal.',
+      ch1: 'Haz tu confesión<small>Anónimo. Sessi podría leerla en vivo.</small>',
+      ch2: 'Sessi Collection: acceso anticipado<small>Únete a la lista y recibe tu descuento de lanzamiento</small>',
+      ch3: 'Únete a The Muse Society<small>Comunidad gratis en Skool</small>',
+      ch4: 'Escucha a Sessi<small>En Spotify</small>',
+      ch5: 'Shows en vivo<small>La temporada empieza en marzo de 2027</small>',
+      bt: 'El confesionario', btp: 'Sin cuenta y sin nombre. Cada confesión se revisa antes de salir en pantalla.',
+      lc: 'Tu confesión', la: 'Nombre o apodo (opcional)', ph_c: 'Nunca le he dicho esto a nadie, pero…', ph_a: 'Anónimo',
+      cancel: 'Cancelar', send: 'Enviar',
+      bt2: 'Entra antes que todos', bt2p: 'Únete a la lista de prelanzamiento de Sessi Collection. Te enteras primero cuando salga y recibes un descuento de acceso anticipado.',
+      le: 'Correo electrónico', ln: 'Nombre (opcional)', li: 'Instagram (opcional)', countme: 'Cuenta conmigo',
+      foot: 'sessi.live · Las confesiones se revisan antes de compartirse.', other: 'English',
+      back: 'Volver a los canales', sending: 'Enviando…', error: 'Algo salió mal. Inténtalo de nuevo en un momento.',
+      writeFirst: 'Escribe algo primero.', badEmail: 'Pon un correo válido.',
+      doneC: 'Recibido.', doneCText: 'Tu secreto está seguro con Sessi. No te vayas.',
+      doneE: 'Ya estás en la lista.', doneEText: 'Serás de las primeras en saber cuando salga Sessi Collection, con tu descuento de acceso anticipado.'}
+  };
+  let lang = 'en';
+  try { lang = localStorage.getItem('sessi-lang') || ''; } catch (e) { lang = ''; }
+  if (!STR[lang]) lang = /^es\b/i.test(navigator.language || '') ? 'es' : 'en';
+  const T = k => STR[lang][k] || STR.en[k] || k;
+  const applyLang = () => {
+    document.documentElement.lang = lang;
+    for (const el of document.querySelectorAll('[data-t]')) {
+      const k = el.dataset.t;
+      if (k.startsWith('ch')) el.innerHTML = T(k); else el.textContent = T(k);
+    }
+    document.getElementById('c').placeholder = T('ph_c');
+    document.getElementById('a').placeholder = T('ph_a');
+    document.getElementById('lang').textContent = T('other');
+  };
+  applyLang();
+  document.getElementById('lang').addEventListener('click', () => {
+    lang = lang === 'es' ? 'en' : 'es';
+    try { localStorage.setItem('sessi-lang', lang); } catch (e) {}
+    applyLang();
+  });
   // Put real links here when they're ready, e.g. LINKS.collection = "https://..."
   const LINKS = {muse: "https://www.skool.com/sessis-world-3347/about", listen: "https://open.spotify.com/artist/6aPCzcaD2zGsu387By8SZX", shows: ""};
   for (const a of document.querySelectorAll('[data-link]')) {
@@ -163,20 +218,20 @@ textarea:focus,input:focus{outline:2px solid var(--red);outline-offset:1px}
     if (location.hash === '#' + opts.hash) open();
     f.addEventListener('submit', async e => {
       e.preventDefault();
-      if (!opts.valid()) { m.textContent = opts.invalid; return; }
-      s.disabled = true; m.textContent = 'Sending…';
+      if (!opts.valid()) { m.textContent = T(opts.invalid); return; }
+      s.disabled = true; m.textContent = T('sending');
       try {
         await send(f);
         if (opts.onSent) opts.onSent();
         const d = document.createElement('div'); d.className = 'done';
-        const h = document.createElement('h2'); h.textContent = opts.doneTitle;
-        const p = document.createElement('p'); p.textContent = opts.doneText;
-        const b = document.createElement('button'); b.className = 'btn close'; b.type = 'button'; b.textContent = 'Back to channels';
+        const h = document.createElement('h2'); h.textContent = T(opts.doneTitle);
+        const p = document.createElement('p'); p.textContent = T(opts.doneText);
+        const b = document.createElement('button'); b.className = 'btn close'; b.type = 'button'; b.textContent = T('back');
         b.addEventListener('click', shut);
         d.append(h, p, b);
         document.getElementById(opts.inner).replaceChildren(d);
       } catch (err) {
-        m.textContent = 'Something went wrong. Please try again in a moment.';
+        m.textContent = T('error');
         s.disabled = false;
       }
     });
@@ -186,13 +241,13 @@ textarea:focus,input:focus{outline:2px solid var(--red);outline-offset:1px}
   const upd = () => { n.textContent = c.value.length; try { localStorage.setItem('sessi-draft', c.value); } catch (e) {} };
   c.addEventListener('input', upd); upd();
   setup({booth: 'booth', form: 'f', opener: 'open', msg: 'm', submit: 's', first: 'c', cancel: 'x', inner: 'inner', hash: 'confess',
-    valid: () => c.value.trim().length > 0, invalid: 'Write something first.',
+    valid: () => c.value.trim().length > 0, invalid: 'writeFirst',
     onSent: () => { try { localStorage.removeItem('sessi-draft'); } catch (e) {} },
-    doneTitle: 'Received.', doneText: 'Your secret is safe with Sessi. Stay tuned.'});
+    doneTitle: 'doneC', doneText: 'doneCText'});
   const e2 = document.getElementById('e2');
   setup({booth: 'booth2', form: 'f2', opener: 'open2', msg: 'm2', submit: 's2', first: 'e2', cancel: 'x2', inner: 'inner2', hash: 'early',
-    valid: () => e2.checkValidity(), invalid: 'Add a valid email.',
-    doneTitle: "You're on the list.", doneText: "You'll be first to know when the Sessi Collection drops, with your early-access discount."});
+    valid: () => e2.checkValidity(), invalid: 'badEmail',
+    doneTitle: 'doneE', doneText: 'doneEText'});
 }
 </script>
 </body>

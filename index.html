@@ -61,9 +61,10 @@ footer{color:var(--mute);font-size:13px;padding:18px 16px 32px;text-align:center
       <nav class="chs">
         <button class="ch main" id="open"><b>CH 01</b><span data-t="ch1">Make a confession<small>Anonymous. Sessi might read it live.</small></span><span class="go">›</span></button>
         <button class="ch" id="open2"><b>CH 02</b><span data-t="ch2">Sessi Collection Early Access<small>Join the pre-launch list for a launch discount</small></span><span class="go">›</span></button>
-        <a class="ch" data-link="muse" href="#" aria-disabled="true"><b>CH 03</b><span data-t="ch3">Join The Muse Society<small>Free community on Skool</small></span><span class="go">›</span></a>
-        <a class="ch" data-link="listen" href="#" aria-disabled="true"><b>CH 04</b><span data-t="ch4">Listen to Sessi<small>Spotify</small></span><span class="go">›</span></a>
-        <a class="ch" data-link="shows" href="#" aria-disabled="true"><b>CH 05</b><span data-t="ch5">Live shows<small>Season starts March 2027</small></span><span class="go">›</span></a>
+        <button class="ch" id="open3"><b>CH 03</b><span data-t="chc">Calling all creators<small>Apply for free Sessi gear</small></span><span class="go">›</span></button>
+        <a class="ch" data-link="muse" href="#" aria-disabled="true"><b>CH 04</b><span data-t="ch3">Join The Muse Society<small>Free community on Skool</small></span><span class="go">›</span></a>
+        <a class="ch" data-link="listen" href="#" aria-disabled="true"><b>CH 05</b><span data-t="ch4">Listen to Sessi<small>Spotify</small></span><span class="go">›</span></a>
+        <a class="ch" data-link="shows" href="#" aria-disabled="true"><b>CH 06</b><span data-t="ch5">Live shows<small>Season starts March 2027</small></span><span class="go">›</span></a>
       </nav>
     </div>
     <div class="knobs"><span class="knob"></span><span class="brand">SESSI · LIVE</span><span class="knob"></span></div>
@@ -72,7 +73,7 @@ footer{color:var(--mute);font-size:13px;padding:18px 16px 32px;text-align:center
 </main>
 
 <style>
-.booth{position:fixed;inset:0;display:none;place-items:center;padding:16px;background:rgba(3,3,6,.8);backdrop-filter:blur(6px);z-index:10}
+.booth{position:fixed;inset:0;display:none;place-items:safe center;overflow-y:auto;padding:16px;background:rgba(3,3,6,.8);backdrop-filter:blur(6px);z-index:10}
 .booth.on{display:grid}
 .card{width:min(480px,100%);border-radius:28px;padding:18px;background:var(--chrome);box-shadow:0 30px 80px rgba(0,0,0,.8)}
 .inner{border-radius:20px;background:#0b0c12;padding:22px;box-shadow:inset 0 0 40px #000}
@@ -80,9 +81,9 @@ footer{color:var(--mute);font-size:13px;padding:18px 16px 32px;text-align:center
 .inner h2{margin:0 0 6px;font:30px/1.1 Anton,sans-serif}
 .inner p{margin:0 0 16px;color:var(--mute);font-size:15px}
 label{display:block;font-size:13px;color:var(--mute);margin:12px 0 6px}
-textarea,input{width:100%;font:16px/1.5 Poppins,sans-serif;color:var(--ink);background:#15171f;border:1px solid #2c303a;border-radius:14px;padding:12px 14px}
+textarea,input,select{width:100%;font:16px/1.5 Poppins,sans-serif;color:var(--ink);background:#15171f;border:1px solid #2c303a;border-radius:14px;padding:12px 14px}
 textarea{min-height:140px;resize:vertical}
-textarea:focus,input:focus{outline:2px solid var(--red);outline-offset:1px}
+textarea:focus,input:focus,select:focus{outline:2px solid var(--red);outline-offset:1px}
 .count{text-align:right;font-size:13px;color:var(--mute);margin-top:4px}
 .row{display:flex;gap:10px;margin-top:18px}
 .btn{flex:1;min-height:48px;border:0;border-radius:14px;font:600 16px Poppins,sans-serif;cursor:pointer}
@@ -135,6 +136,36 @@ textarea:focus,input:focus{outline:2px solid var(--red);outline-offset:1px}
   </div></div>
 </div>
 
+<div class="booth" id="booth3" role="dialog" aria-modal="true" aria-labelledby="bt3">
+  <div class="card"><div class="inner" id="inner3">
+    <form id="f3" name="creator">
+      <input type="hidden" name="form-name" value="creator">
+      <p hidden><input name="hp" tabindex="-1" autocomplete="off"></p>
+      <h2 id="bt3" data-t="bt3">Calling all creators</h2>
+      <p data-t="bt3p">Free Sessi Collection gear. Apply now and Sessi picks who gets it.</p>
+      <label for="h3" data-t="lh">Instagram or TikTok handle</label>
+      <input id="h3" name="instagram" maxlength="60" required placeholder="@handle">
+      <label for="fo3" data-t="lf">Followers</label>
+      <select id="fo3" name="followers" required>
+        <option value="" data-t="pick">Choose one</option>
+        <option value="Under 1K" data-t="f0">Under 1K</option>
+        <option value="1K-10K">1K–10K</option>
+        <option value="10K-50K">10K–50K</option>
+        <option value="50K-100K">50K–100K</option>
+        <option value="100K+">100K+</option>
+      </select>
+      <label for="e3" data-t="le">Email</label>
+      <input id="e3" name="email" type="email" required autocomplete="email" placeholder="you@email.com">
+      <label for="n3" data-t="ln">First name (optional)</label>
+      <input id="n3" name="name" maxlength="40" autocomplete="given-name">
+      <label for="w3" data-t="lw">Why you? (optional)</label>
+      <textarea id="w3" name="why" maxlength="300" style="min-height:70px"></textarea>
+      <div class="row"><button type="button" class="btn close" id="x3" data-t="cancel">Cancel</button><button class="btn send" id="s3" data-t="apply">Apply</button></div>
+      <div class="msg" id="m3" role="status"></div>
+    </form>
+  </div></div>
+</div>
+
 <footer><span data-t="foot">sessi.live · Confessions are reviewed before they're shared.</span> · <button type="button" id="lang" class="lang">Español</button></footer>
 
 <script>
@@ -157,6 +188,11 @@ textarea:focus,input:focus{outline:2px solid var(--red);outline-offset:1px}
       back: 'Back to channels', sending: 'Sending…', error: 'Something went wrong. Please try again in a moment.',
       writeFirst: 'Write something first.', badEmail: 'Add a valid email.',
       doneC: 'Received.', doneCText: 'Your secret is safe with Sessi. Stay tuned.',
+      chc: 'Calling all creators<small>Apply for free Sessi gear</small>',
+      bt3: 'Calling all creators', bt3p: 'Free Sessi Collection gear. Apply now and Sessi picks who gets it.',
+      lh: 'Instagram or TikTok handle', lf: 'Followers', pick: 'Choose one', f0: 'Under 1K', lw: 'Why you? (optional)', apply: 'Apply',
+      needHandle: 'Add your handle, followers and email.',
+      doneR: 'Application received.', doneRText: "If Sessi picks you, we'll reach out by email or DM.",
       doneE: "You're on the list.", doneEText: "You'll be first to know when the Sessi Collection drops, with your early-access discount."},
     es: {tag: 'Ya estás conectado. Escoge tu canal.',
       ch1: 'Haz tu confesión<small>Anónimo. Sessi podría leerla en vivo.</small>',
@@ -175,6 +211,11 @@ textarea:focus,input:focus{outline:2px solid var(--red);outline-offset:1px}
       back: 'Volver a los canales', sending: 'Enviando…', error: 'Algo salió mal. Inténtalo de nuevo en un momento.',
       writeFirst: 'Escribe algo primero.', badEmail: 'Pon un correo válido.',
       doneC: 'Recibido.', doneCText: 'Tu secreto está seguro con Sessi. No te vayas.',
+      chc: 'Llamando a todos los creadores<small>Aplica para ropa Sessi gratis</small>',
+      bt3: 'Llamando a todos los creadores', bt3p: 'Ropa Sessi Collection gratis. Aplica ya y Sessi escoge a quién.',
+      lh: 'Tu usuario de Instagram o TikTok', lf: 'Seguidores', pick: 'Escoge uno', f0: 'Menos de 1K', lw: '¿Por qué tú? (opcional)', apply: 'Aplicar',
+      needHandle: 'Pon tu usuario, tus seguidores y tu correo.',
+      doneR: 'Solicitud recibida.', doneRText: 'Si Sessi te escoge, te escribimos por correo o DM.',
       doneE: 'Ya estás en la lista.', doneEText: 'Serás de las primeras en saber cuando salga Sessi Collection, con tu descuento de acceso anticipado.'}
   };
   let lang = 'en';
@@ -213,6 +254,9 @@ textarea:focus,input:focus{outline:2px solid var(--red);outline-offset:1px}
     const fd = new FormData(f);
     if (fd.get('hp')) return;
     const body = new URLSearchParams();
+    if (fd.get('form-name') === 'creator') {
+      fd.set('confession', 'Followers: ' + (fd.get('followers') || '') + (fd.get('why') ? ' | Why: ' + fd.get('why') : ''));
+    }
     for (const [k, v] of fd) if (FIELDS[k]) body.append(FIELDS[k], String(v).slice(0, 600));
     await fetch(FORM_URL, {method: 'POST', mode: 'no-cors', body});
   };
@@ -258,6 +302,10 @@ textarea:focus,input:focus{outline:2px solid var(--red);outline-offset:1px}
   setup({booth: 'booth2', form: 'f2', opener: 'open2', msg: 'm2', submit: 's2', first: 'e2', cancel: 'x2', inner: 'inner2', hash: 'early',
     valid: () => e2.checkValidity(), invalid: 'badEmail',
     doneTitle: 'doneE', doneText: 'doneEText'});
+  const f3 = document.getElementById('f3');
+  setup({booth: 'booth3', form: 'f3', opener: 'open3', msg: 'm3', submit: 's3', first: 'h3', cancel: 'x3', inner: 'inner3', hash: 'creators',
+    valid: () => f3.checkValidity(), invalid: 'needHandle',
+    doneTitle: 'doneR', doneText: 'doneRText'});
 }
 </script>
 </body>

@@ -139,13 +139,17 @@ textarea:focus,input:focus{outline:2px solid var(--red);outline-offset:1px}
     if (u && u.startsWith('https://')) { a.href = u; a.target = '_blank'; a.rel = 'noopener'; a.removeAttribute('aria-disabled'); }
     else a.addEventListener('click', e => e.preventDefault());
   }
-  // Paste the Google Apps Script web app URL here (see Brenda's setup steps)
-  const SHEET_URL = "";
+  // Entries go to the "Sessi Live Inbox" Google Form (officialsessi@gmail.com),
+  // which saves them into the "Sessi Live - Confessions & Pre-launch" Sheet.
+  const FORM_URL = "https://docs.google.com/forms/d/e/1FAIpQLSeK2DRumeNXvll1KGt-KEsswVhGi5M8Tnr8xPUsoXsTZgSJQw/formResponse";
+  const FIELDS = {"form-name": "entry.344007102", confession: "entry.951321470", nickname: "entry.619774184",
+                  email: "entry.514929951", name: "entry.265627326", instagram: "entry.1104276959"};
   const send = async (f) => {
-    if (!SHEET_URL.startsWith('https://script.google.com/')) throw new Error('not set up');
     const fd = new FormData(f);
     if (fd.get('hp')) return;
-    await fetch(SHEET_URL, {method: 'POST', mode: 'no-cors', body: new URLSearchParams(fd)});
+    const body = new URLSearchParams();
+    for (const [k, v] of fd) if (FIELDS[k]) body.append(FIELDS[k], String(v).slice(0, 600));
+    await fetch(FORM_URL, {method: 'POST', mode: 'no-cors', body});
   };
   const setup = (opts) => {
     const booth = document.getElementById(opts.booth), f = document.getElementById(opts.form), btn = document.getElementById(opts.opener),
@@ -172,7 +176,7 @@ textarea:focus,input:focus{outline:2px solid var(--red);outline-offset:1px}
         d.append(h, p, b);
         document.getElementById(opts.inner).replaceChildren(d);
       } catch (err) {
-        m.textContent = 'Preview only: this starts working once the page is live on sessi.live.';
+        m.textContent = 'Something went wrong. Please try again in a moment.';
         s.disabled = false;
       }
     });

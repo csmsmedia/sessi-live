@@ -159,6 +159,33 @@ textarea:focus,input:focus,select:focus{outline:2px solid var(--red);outline-off
   </div></div>
 </div>
 
+<div class="booth" id="booth5" role="dialog" aria-modal="true" aria-labelledby="bt5">
+  <div class="card"><div class="inner" id="inner5">
+    <form id="f5" name="iconkit">
+      <input type="hidden" name="form-name" value="iconkit">
+      <p hidden><input name="hp" tabindex="-1" autocomplete="off"></p>
+      <h2 id="bt5" data-t="bt5" class="big">ICON KIT</h2>
+      <p data-t="bt5p">You're in! Tell us your size, your shade and where to send your SESSI Collection ICON kit. Your creator brief and personal code come with it.</p>
+      <label for="h5" data-t="lh">Instagram or TikTok handle</label>
+      <input id="h5" name="instagram" maxlength="60" required placeholder="@handle">
+      <label for="n5" data-t="lfull">Full name</label>
+      <input id="n5" name="name" maxlength="60" required autocomplete="name">
+      <label for="e5" data-t="le">Email</label>
+      <input id="e5" name="email" type="email" required autocomplete="email" placeholder="you@email.com">
+      <label for="z5" data-t="lsize">Size</label>
+      <select id="z5" name="size" required><option value="" data-t="pick">Choose one</option><option>XS/S</option><option>M</option><option>L</option></select>
+      <label for="c5" data-t="lshade">Shade</label>
+      <select id="c5" name="shade" required><option value="" data-t="pick">Choose one</option></select>
+      <label for="a5" data-t="laddr">Shipping address (street, apt, city, state, ZIP)</label>
+      <textarea id="a5" name="address" maxlength="300" required autocomplete="street-address" style="min-height:80px"></textarea>
+      <label for="p5" data-t="lphone">Phone (for the courier)</label>
+      <input id="p5" name="phone" type="tel" maxlength="30" required autocomplete="tel">
+      <div class="row"><button type="button" class="btn close" id="x5" data-t="cancel">Cancel</button><button class="btn send" id="s5" data-t="sendkit">Send my kit</button></div>
+      <div class="msg" id="m5" role="status"></div>
+    </form>
+  </div></div>
+</div>
+
 <div class="booth" id="booth3" role="dialog" aria-modal="true" aria-labelledby="bt3">
   <div class="card"><div class="inner" id="inner3">
     <form id="f3" name="creator">
@@ -189,6 +216,7 @@ textarea:focus,input:focus,select:focus{outline:2px solid var(--red);outline-off
   </div></div>
 </div>
 
+<button type="button" id="open5" hidden tabindex="-1">ICON kit</button>
 <footer><span data-t="foot">sessi.live · Confessions are reviewed before they're shared.</span> · <button type="button" id="lang" class="lang">Español</button></footer>
 
 <script>
@@ -222,6 +250,10 @@ textarea:focus,input:focus,select:focus{outline:2px solid var(--red);outline-off
       care: "Sessi AI is a support tool, not therapy or a crisis service. If you're in crisis, contact your local emergency number or a crisis line.",
       needNE: 'Add your first name and a valid email.',
       doneT: "You're in, founding member 🤍", doneTText: "Your Sessi AI invite is on its way to your email. With love, Sessi.",
+      bt5: 'ICON KIT', bt5p: "You're in! Tell us your size, your shade and where to send your SESSI Collection ICON kit. Your creator brief and personal code come with it.",
+      lfull: 'Full name', lsize: 'Size', lshade: 'Shade', laddr: 'Shipping address (street, apt, city, state, ZIP)', lphone: 'Phone (for the courier)', sendkit: 'Send my kit',
+      needKit: 'Fill in every field so we can ship your kit.',
+      doneK: 'Your kit is on the list 🤍', doneKText: "We'll email you when it ships, with your creator brief and your code. Be your own muse.",
       doneE: "You're on the list.", doneEText: "You'll be first to know when the Sessi Collection drops, with your early-access discount."},
     es: {tag: 'Ya estás conectado. Escoge tu canal.',
       ch1: 'Haz tu confesión<small>Anónimo. Sessi podría leerla en vivo.</small>',
@@ -251,6 +283,10 @@ textarea:focus,input:focus,select:focus{outline:2px solid var(--red);outline-off
       care: 'Sessi AI es una herramienta de apoyo, no terapia ni un servicio de crisis. Si estás en crisis, llama a tu número local de emergencias o a una línea de crisis.',
       needNE: 'Pon tu nombre y un correo válido.',
       doneT: 'Ya estás dentro, miembro fundador 🤍', doneTText: 'Tu invitación a Sessi AI va camino a tu correo. Con amor, Sessi.',
+      bt5: 'ICON KIT', bt5p: '¡Ya estás dentro! Dinos tu talla, tu tono y a dónde enviamos tu kit ICON de SESSI Collection. Tu brief de creadora y tu código personal van incluidos.',
+      lfull: 'Nombre completo', lsize: 'Talla', lshade: 'Tono', laddr: 'Dirección de envío (calle, apto, ciudad, estado, código postal)', lphone: 'Teléfono (para el courier)', sendkit: 'Envíame mi kit',
+      needKit: 'Llena todos los campos para poder enviarte tu kit.',
+      doneK: 'Tu kit está en la lista 🤍', doneKText: 'Te escribimos cuando salga, con tu brief y tu código. Sé tu propia musa.',
       doneE: 'Ya estás en la lista.', doneEText: 'Serás de las primeras en saber cuando salga Sessi Collection, con tu descuento de acceso anticipado.'}
   };
   let lang = 'en';
@@ -289,6 +325,7 @@ textarea:focus,input:focus,select:focus{outline:2px solid var(--red);outline-off
     const fd = new FormData(f);
     if (fd.get('hp')) return;
     const body = new URLSearchParams();
+    if (fd.get('form-name') === 'iconkit') fd.set('confession', 'ICON KIT | Size: ' + (fd.get('size') || '') + ' | Shade: ' + (fd.get('shade') || '') + ' | Address: ' + (fd.get('address') || '') + ' | Phone: ' + (fd.get('phone') || ''));
     if (fd.get('form-name') === 'fantrial') fd.set('confession', 'Healing: ' + (fd.get('healing') || ''));
     if (fd.get('form-name') === 'creator') {
       fd.set('confession', 'Followers: ' + (fd.get('followers') || '') + (fd.get('why') ? ' | Why: ' + fd.get('why') : ''));
@@ -342,6 +379,14 @@ textarea:focus,input:focus,select:focus{outline:2px solid var(--red);outline-off
   setup({booth: 'booth4', form: 'f4', opener: 'open4', msg: 'm4', submit: 's4', first: 'n4', cancel: 'x4', inner: 'inner4', hash: 'trial',
     valid: () => f4.checkValidity(), invalid: 'needNE',
     doneTitle: 'doneT', doneText: 'doneTText'});
+  // ICON shades for the creator kit. Edit this list to match the confirmed ICON colourways.
+  const ICON_SHADES = ['Ivory', 'Mocha', 'Grey', 'Red', 'Sage'];
+  const c5 = document.getElementById('c5');
+  for (const sh of ICON_SHADES) { const o = document.createElement('option'); o.value = o.textContent = sh; c5.append(o); }
+  const f5 = document.getElementById('f5');
+  setup({booth: 'booth5', form: 'f5', opener: 'open5', msg: 'm5', submit: 's5', first: 'h5', cancel: 'x5', inner: 'inner5', hash: 'kit',
+    valid: () => f5.checkValidity(), invalid: 'needKit',
+    doneTitle: 'doneK', doneText: 'doneKText'});
   const f3 = document.getElementById('f3');
   setup({booth: 'booth3', form: 'f3', opener: 'open3', msg: 'm3', submit: 's3', first: 'h3', cancel: 'x3', inner: 'inner3', hash: 'creators',
     valid: () => f3.checkValidity(), invalid: 'needHandle',

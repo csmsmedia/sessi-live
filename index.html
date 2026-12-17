@@ -60,11 +60,12 @@ footer{color:var(--mute);font-size:13px;padding:18px 16px 32px;text-align:center
       <p class="tag" data-t="tag">You're tuned in. Pick a channel.</p>
       <nav class="chs">
         <button class="ch main" id="open"><b>CH 01</b><span data-t="ch1">Make a confession<small>Anonymous. Sessi might read it live.</small></span><span class="go">›</span></button>
-        <button class="ch" id="open2"><b>CH 02</b><span data-t="ch2">Sessi Collection Early Access<small>Join the pre-launch list for a launch discount</small></span><span class="go">›</span></button>
-        <button class="ch" id="open3"><b>CH 03</b><span data-t="chc">Calling all creators<small>Apply for free Sessi gear</small></span><span class="go">›</span></button>
-        <a class="ch" data-link="muse" href="#" aria-disabled="true"><b>CH 04</b><span data-t="ch3">Join The Muse Society<small>Free community on Skool</small></span><span class="go">›</span></a>
-        <a class="ch" data-link="listen" href="#" aria-disabled="true"><b>CH 05</b><span data-t="ch4">Listen to Sessi<small>Spotify</small></span><span class="go">›</span></a>
-        <a class="ch" data-link="shows" href="#" aria-disabled="true"><b>CH 06</b><span data-t="ch5">Live shows<small>Season starts March 2027</small></span><span class="go">›</span></a>
+        <button class="ch" id="open4"><b>CH 02</b><span data-t="cht">Sessi AI · Founding members<small>100 spots · 14 days free</small></span><span class="go">›</span></button>
+        <button class="ch" id="open2"><b>CH 03</b><span data-t="ch2">Sessi Collection Early Access<small>Join the pre-launch list for a launch discount</small></span><span class="go">›</span></button>
+        <button class="ch" id="open3"><b>CH 04</b><span data-t="chc">Calling all creators<small>Apply for free Sessi gear</small></span><span class="go">›</span></button>
+        <a class="ch" data-link="muse" href="#" aria-disabled="true"><b>CH 05</b><span data-t="ch3">Join The Muse Society<small>Free community on Skool</small></span><span class="go">›</span></a>
+        <a class="ch" data-link="listen" href="#" aria-disabled="true"><b>CH 06</b><span data-t="ch4">Listen to Sessi<small>Spotify</small></span><span class="go">›</span></a>
+        <a class="ch" data-link="shows" href="#" aria-disabled="true"><b>CH 07</b><span data-t="ch5">Live shows<small>Season starts March 2027</small></span><span class="go">›</span></a>
       </nav>
     </div>
     <div class="knobs"><span class="knob"></span><span class="brand">SESSI · LIVE</span><span class="knob"></span></div>
@@ -136,6 +137,28 @@ textarea:focus,input:focus,select:focus{outline:2px solid var(--red);outline-off
   </div></div>
 </div>
 
+<div class="booth" id="booth4" role="dialog" aria-modal="true" aria-labelledby="bt4">
+  <div class="card"><div class="inner" id="inner4">
+    <form id="f4" name="fantrial">
+      <input type="hidden" name="form-name" value="fantrial">
+      <p hidden><input name="hp" tabindex="-1" autocomplete="off"></p>
+      <h2 id="bt4" data-t="bt4" class="big">SESSI AI</h2>
+      <p data-t="bt4p">A private space to talk to me any time, day or night, about whatever you're carrying. The first 100 founding members get 14 days free.</p>
+      <label for="n4" data-t="lname">First name</label>
+      <input id="n4" name="name" maxlength="40" required autocomplete="given-name">
+      <label for="e4" data-t="le">Email</label>
+      <input id="e4" name="email" type="email" required autocomplete="email" placeholder="you@email.com">
+      <label for="i4" data-t="li">Instagram (optional)</label>
+      <input id="i4" name="instagram" maxlength="40" placeholder="@handle">
+      <label for="h4" data-t="lheal">What are you healing from? (optional)</label>
+      <textarea id="h4" name="healing" maxlength="400" style="min-height:70px"></textarea>
+      <p class="fine" data-t="care" style="font-size:12px;opacity:.75;margin:10px 0 0">Sessi AI is a support tool, not therapy or a crisis service. If you're in crisis, contact your local emergency number or a crisis line.</p>
+      <div class="row"><button type="button" class="btn close" id="x4" data-t="cancel">Cancel</button><button class="btn send" id="s4" data-t="join">Claim my spot</button></div>
+      <div class="msg" id="m4" role="status"></div>
+    </form>
+  </div></div>
+</div>
+
 <div class="booth" id="booth3" role="dialog" aria-modal="true" aria-labelledby="bt3">
   <div class="card"><div class="inner" id="inner3">
     <form id="f3" name="creator">
@@ -193,6 +216,12 @@ textarea:focus,input:focus,select:focus{outline:2px solid var(--red);outline-off
       lh: 'Instagram or TikTok handle', lf: 'Followers', pick: 'Choose one', f0: 'Under 1K', lw: 'Why you? (optional)', apply: 'Apply',
       needHandle: 'Add your handle, followers and email.',
       doneR: 'Application received.', doneRText: "If Sessi picks you, we'll reach out by email or DM.",
+      cht: 'Sessi AI · Founding members<small>100 spots · 14 days free</small>',
+      bt4: 'SESSI AI', bt4p: "A private space to talk to me any time, day or night, about whatever you're carrying. The first 100 founding members get 14 days free.",
+      lname: 'First name', lheal: 'What are you healing from? (optional)', join: 'Claim my spot',
+      care: "Sessi AI is a support tool, not therapy or a crisis service. If you're in crisis, contact your local emergency number or a crisis line.",
+      needNE: 'Add your first name and a valid email.',
+      doneT: "You're in, founding member 🤍", doneTText: "Your Sessi AI invite is on its way to your email. With love, Sessi.",
       doneE: "You're on the list.", doneEText: "You'll be first to know when the Sessi Collection drops, with your early-access discount."},
     es: {tag: 'Ya estás conectado. Escoge tu canal.',
       ch1: 'Haz tu confesión<small>Anónimo. Sessi podría leerla en vivo.</small>',
@@ -216,6 +245,12 @@ textarea:focus,input:focus,select:focus{outline:2px solid var(--red);outline-off
       lh: 'Tu usuario de Instagram o TikTok', lf: 'Seguidores', pick: 'Escoge uno', f0: 'Menos de 1K', lw: '¿Por qué tú? (opcional)', apply: 'Aplicar',
       needHandle: 'Pon tu usuario, tus seguidores y tu correo.',
       doneR: 'Solicitud recibida.', doneRText: 'Si Sessi te escoge, te escribimos por correo o DM.',
+      cht: 'Sessi AI · Miembros fundadores<small>100 lugares · 14 días gratis</small>',
+      bt4: 'SESSI AI', bt4p: 'Un espacio privado para hablar conmigo cuando quieras, de día o de noche, sobre lo que estés cargando. Los primeros 100 miembros fundadores tienen 14 días gratis.',
+      lname: 'Tu nombre', lheal: '¿De qué estás sanando? (opcional)', join: 'Quiero mi lugar',
+      care: 'Sessi AI es una herramienta de apoyo, no terapia ni un servicio de crisis. Si estás en crisis, llama a tu número local de emergencias o a una línea de crisis.',
+      needNE: 'Pon tu nombre y un correo válido.',
+      doneT: 'Ya estás dentro, miembro fundador 🤍', doneTText: 'Tu invitación a Sessi AI va camino a tu correo. Con amor, Sessi.',
       doneE: 'Ya estás en la lista.', doneEText: 'Serás de las primeras en saber cuando salga Sessi Collection, con tu descuento de acceso anticipado.'}
   };
   let lang = 'en';
@@ -254,6 +289,7 @@ textarea:focus,input:focus,select:focus{outline:2px solid var(--red);outline-off
     const fd = new FormData(f);
     if (fd.get('hp')) return;
     const body = new URLSearchParams();
+    if (fd.get('form-name') === 'fantrial') fd.set('confession', 'Healing: ' + (fd.get('healing') || ''));
     if (fd.get('form-name') === 'creator') {
       fd.set('confession', 'Followers: ' + (fd.get('followers') || '') + (fd.get('why') ? ' | Why: ' + fd.get('why') : ''));
     }
@@ -302,6 +338,10 @@ textarea:focus,input:focus,select:focus{outline:2px solid var(--red);outline-off
   setup({booth: 'booth2', form: 'f2', opener: 'open2', msg: 'm2', submit: 's2', first: 'e2', cancel: 'x2', inner: 'inner2', hash: 'early',
     valid: () => e2.checkValidity(), invalid: 'badEmail',
     doneTitle: 'doneE', doneText: 'doneEText'});
+  const f4 = document.getElementById('f4');
+  setup({booth: 'booth4', form: 'f4', opener: 'open4', msg: 'm4', submit: 's4', first: 'n4', cancel: 'x4', inner: 'inner4', hash: 'trial',
+    valid: () => f4.checkValidity(), invalid: 'needNE',
+    doneTitle: 'doneT', doneText: 'doneTText'});
   const f3 = document.getElementById('f3');
   setup({booth: 'booth3', form: 'f3', opener: 'open3', msg: 'm3', submit: 's3', first: 'h3', cancel: 'x3', inner: 'inner3', hash: 'creators',
     valid: () => f3.checkValidity(), invalid: 'needHandle',

@@ -285,6 +285,9 @@ textarea:focus,input:focus,select:focus{outline:2px solid var(--red);outline-off
   const FORM_URL = "https://docs.google.com/forms/d/e/1FAIpQLSeK2DRumeNXvll1KGt-KEsswVhGi5M8Tnr8xPUsoXsTZgSJQw/formResponse";
   const FIELDS = {"form-name": "entry.344007102", confession: "entry.951321470", nickname: "entry.619774184",
                   email: "entry.514929951", name: "entry.265627326", instagram: "entry.1104276959"};
+  const CREATOR_FORM_URL = "https://docs.google.com/forms/d/e/1FAIpQLSe2c1Zj5AYjSZr5OAtGoP0krWIZjwtk3jwdE5KYaFuMHOjEXg/formResponse";
+  const CREATOR_FIELDS = {instagram: "entry.1468941709", followers: "entry.1253142802", email: "entry.1901260054",
+                          name: "entry.2071179082", why: "entry.1116463677", lang: "entry.265672631"};
   const send = async (f) => {
     const fd = new FormData(f);
     if (fd.get('hp')) return;
@@ -292,6 +295,15 @@ textarea:focus,input:focus,select:focus{outline:2px solid var(--red);outline-off
     if (fd.get('form-name') === 'fantrial') fd.set('confession', 'Healing: ' + (fd.get('healing') || ''));
     if (fd.get('form-name') === 'creator') {
       fd.set('confession', 'Followers: ' + (fd.get('followers') || '') + (fd.get('why') ? ' | Why: ' + fd.get('why') : ''));
+    }
+    if (fd.get('form-name') === 'creator') {
+      // Creator applications go to the ICON Creator Tracker (csmsmedia@gmail.com) via its
+      // "ICON Creator Applications" Google Form.
+      const cb = new URLSearchParams();
+      for (const [k, v] of fd) if (CREATOR_FIELDS[k]) cb.append(CREATOR_FIELDS[k], String(v).slice(0, 600));
+      cb.append(CREATOR_FIELDS.lang, (document.documentElement.lang || 'en').slice(0, 10));
+      await fetch(CREATOR_FORM_URL, {method: 'POST', mode: 'no-cors', body: cb});
+      return;
     }
     for (const [k, v] of fd) if (FIELDS[k]) body.append(FIELDS[k], String(v).slice(0, 600));
     await fetch(FORM_URL, {method: 'POST', mode: 'no-cors', body});
